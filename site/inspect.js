@@ -42,11 +42,17 @@ const Inspector = (() => {
     return { rows, components, candidates, errors };
   }
 
+  function reset(doc) {
+    // insertRule() mutates the sheet without changing the style element's text.
+    const previous = doc.querySelector('#rules');
+    previous.replaceWith(previous.cloneNode(false));
+    doc.querySelector('#sample').removeAttribute('style');
+  }
+
   function inspect(doc, mode, input, property) {
+    reset(doc);
     const sample = doc.querySelector('#sample');
     const sheet = doc.querySelector('#rules');
-    sheet.textContent = '';
-    sample.removeAttribute('style');
     const style = sample.style;
     let output = '', message = '', error = '', typed = '';
     const rules = [];
@@ -108,5 +114,5 @@ const Inspector = (() => {
     });
   }
 
-  return { syntax, inspect, probe };
+  return { syntax, inspect, probe, reset };
 })();

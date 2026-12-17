@@ -214,6 +214,66 @@ function serialize() {
   }
   out.append(native.output.slice(end));
 }
+let pinned;
+function snapshot() {
+  const doc = frame.contentDocument;
+  const style = doc.defaultView.getComputedStyle(doc.querySelector('#sample'));
+  const values = new Map([...style].map(name => [name, style.getPropertyValue(name)]));
+  const context = $('mode').selectedOptions[0].textContent +
+    ($('mode').value === 'value' ? ' · ' + $('property').value.trim() : '');
+  return { context, css: source.value, tokens: parsed.rows, output: native.output, error: native.error, values };
+}
+
+function compare() {
+  $('pin').disabled = !pinned && !parsed;
+  $('pin').textContent = pinned ? 'Unpin' : 'Pin results';
+  $('comparison').hidden = !pinned;
+  if (!pinned) return;
+  if (!parsed) {
+    $('summary').textContent = 'Current results unavailable';
+    $('changes').replaceChildren();
+    return;
+  }
+  const now = snapshot();
+  const rows = [
+    ['Context', pinned.context, now.context],
+    ['Source', pinned.css, now.css],
+    ['Serialization', pinned.output, now.output],
+  ];
+  if (pinned.error || now.error) rows.push(['Error',pinned.error,now.error]);
+  const format = token => token ? token.type + ' ' + JSON.stringify(token.raw) : '(end)';
+  let tokenStatus = 'tokens match';
+  for (let i = 0; i < Math.max(now.tokens.length,pinned.tokens.length); i++) {
+    const a = pinned.tokens[i], b = now.tokens[i];
+    if (a?.type === b?.type && a?.raw === b?.raw) continue;
+    tokenStatus = 'tokens differ';
+    rows.push(['First difference · token ' + (i + 1),format(a),format(b)]);
+    break;
+  }
+  let count = 0;
+  for (const name of new Set([...pinned.values.keys(),...now.values.keys()])) {
+    const a = pinned.values.get(name), b = now.values.get(name);
+    if (a !== b) {
+      count++;
+      rows.push([name,a,b]);
+    }
+  }
+  const serialization = pinned.error || now.error ? 'Check errors' :
+    pinned.output === now.output ? 'Same serialization' : 'Serialization differs';
+  $('summary').textContent = serialization + ' · ' + tokenStatus + ' · ' + count +
+    (count === 1 ? ' resolved change' : ' resolved changes');
+  table('changes',['Comparison','Pinned','Current'],rows,(tr,[label,a,b]) => {
+    const show = value => value === undefined ? '(unlisted)' : value === '' ? '(empty)' : value;
+    tr.append(node('td',label),node('td',show(a)),node('td',show(b)));
+    tr.classList.toggle('different',a !== b);
+  });
+}
+$('pin').onclick = () => {
+  pinned = pinned ? null : snapshot();
+  $('comparison').open = !!pinned;
+  compare();
+};
+
 function inspect() {
   const mode = $('mode').value;
   const doc = frame.contentDocument;
@@ -225,6 +285,7 @@ function inspect() {
   $('use').disabled = !native.output || native.output === source.value;
   $('copy').disabled = !native.output;
   browserView();
+  compare();
 }
 function update() {
   if (!ready) return;
@@ -241,8 +302,8 @@ function update() {
     $('errors').textContent = '';
     $('count').textContent = '';
     $('paint').textContent = source.value;
-    frame.contentDocument.querySelector('#rules').textContent = '';
-    frame.contentDocument.querySelector('#sample').removeAttribute('style');
+    Inspector.reset(frame.contentDocument);
+    compare();
     $('output').textContent = '';
     $('results').replaceChildren();
     $('syntax').replaceChildren();

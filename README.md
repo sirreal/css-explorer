@@ -11,6 +11,10 @@ Choose a context and type CSS. The syntax pane shows the tokens or component val
 - Try **Error recovery** in different engines. Compare each declaration in isolation with the complete style attribute.
 - **Use as input** reparses the browser's serialization. Copy the original first if you need to preserve it.
 
+## Compare two inputs
+
+Click **Pin results**, then edit the source, switch contexts or load another example. The comparison shows both inputs and serializations, the first difference in the ordered token types and raw spellings (including whitespace and comments), and changed values among the properties enumerated by getComputedStyle() on the sample. An unlisted property was absent from that snapshot. Matching results do not establish semantic equivalence. Timing, viewport and context can change resolved values. **Unpin** discards the snapshot, which stays in memory and is excluded from copied links.
+
 ## Interpretation
 
 - The source is the textarea value, with line breaks normalized to LF. Offsets are UTF-16 code units. Components show up to 160 source units. Tables display up to 1,500 rows. Use short test cases.

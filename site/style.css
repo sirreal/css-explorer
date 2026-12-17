@@ -115,3 +115,10 @@ dialog::backdrop {background:#0a092766}
  #paint {display:none}
  textarea,textarea::selection {color:CanvasText}
 }
+#comparison {grid-column:1/-1;background:white;border-radius:10px;border:1px solid var(--border)}
+#summary {padding:10px 16px;cursor:pointer;color:var(--brand);font-size:13px;font-weight:600}
+#comparison .sub {padding-top:0}
+#changes {max-height:225px}
+#changes th:first-child {width:24%}
+#changes td:first-child {color:var(--muted)}
+#changes .different td:last-child {background:#f0efff}
