@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; frame-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>CSS Explorer</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23463aca' rx='8'/%3E%3Ctext x='3' y='22' font-size='21' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link href="style.css" rel="stylesheet">
+<script defer src="vendor/syntax.js"></script>
+<script defer src="inspect.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="shell">
+  <h1><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#493bcc"/><path d="M14 8C7 8 14 18 6 18C14 18 7 28 14 28M22 8C29 8 22 18 30 18C22 18 29 28 22 28" stroke="white" stroke-width="2.3" fill="none"/><circle cx="18" cy="18" r="2" fill="#baf1de"/></svg>CSS Explorer</h1>
+  <button class="plain" id="guide">How it works</button>
+  <button id="share" class="primary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg>Copy link</button>
+</div></header>
+<main class="shell">
+  <div class="toolbar">
+    <label>Context <select id="mode">
+      <option value="attribute">Style attribute</option>
+      <option value="sheet">Stylesheet</option>
+      <option value="rule">Single rule</option>
+      <option value="value">Property value</option>
+      <option value="selector">Selector</option>
+    </select></label>
+    <label id="field" hidden>Property <input id="property" value="color" spellcheck="false"></label>
+    <label class="examples">Examples <select id="example"><option value="" disabled selected>Choose an example</option></select></label>
+  </div>
+  <div class="grid">
+    <section>
+      <div class="bar"><h2><label for="source">Source</label></h2><span class="note" id="position"></span><button class="plain" id="clear">Clear</button></div>
+      <div id="editor">
+        <pre id="numbers" aria-hidden="true"></pre>
+        <pre id="paint" aria-hidden="true"></pre>
+        <textarea id="source" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+      </div>
+      <div id="info"></div>
+    </section>
+    <section>
+      <div class="bar"><h2>Serialization</h2><span class="badge">CSSOM</span><button class="plain" id="use">Use as input</button><button class="plain" id="copy">Copy</button></div>
+      <div id="native"><pre id="output"></pre><div id="status"></div></div>
+      <div class="bar preview"><h3>Preview</h3><code>div#sample.card</code><button id="pause" class="plain">Hide</button></div>
+      <iframe id="preview" sandbox="allow-same-origin" title="Rendered sample"></iframe>
+    </section>
+    <section>
+      <div class="bar"><h2>Syntax</h2><span class="badge" id="count"></span>
+        <div class="switch" role="group" aria-label="Syntax view"><button id="tokens" aria-pressed="true">Tokens</button><button id="components" aria-pressed="false">Components</button></div>
+      </div>
+      <div class="sub"><span>CSSTools · UTF-16 offsets</span><label><input id="spaces" type="checkbox"> Whitespace</label></div>
+      <div id="errors"></div><div id="syntax" class="scroll"></div>
+    </section>
+    <section>
+      <div class="bar"><h2>Browser</h2><div class="switch" role="group" aria-label="Browser view"><button id="first" aria-pressed="true">Declarations</button><button id="second" aria-pressed="false">Resolved</button></div></div>
+      <div class="sub" id="explain"></div>
+      <div id="results" class="scroll"></div>
+    </section>
+  </div>
+  <footer><span>Local processing · external resources blocked</span><span>CSS Syntax · CSSOM · CSSTools</span></footer>
+</main>
+<dialog id="help">
+  <div class="bar"><h2>How it works</h2><button id="close" class="plain">Close</button></div>
+  <p>Change the context to reinterpret the same text, or choose an example. Hover or focus a syntax or declaration row to locate its source. Click to select it. Move the caret to find the corresponding token.</p>
+  <p><b>Syntax</b> uses CSSTools independently of the browser. Components group functions and blocks. Comments are shown for reference. Ranges start at zero and exclude the end. Whitespace markers represent spaces (·), tabs (→) and line breaks (↵).</p>
+  <p><b>Serialization</b> shows the browser’s result for the complete input. In style attributes, hover serialized declarations to highlight all input candidates sharing a longhand, including overridden declarations. Stylesheet rules are joined with line breaks. Use as input parses the result again. Use your browser’s undo shortcut to revert.</p>
+  <p><b>Declarations</b> splits a style attribute at top-level semicolons and tests each piece alone. A parser can recover differently from errors in context. Check the full serialization for the outcome.</p>
+  <p><b>Resolved</b> shows getComputedStyle() for the preview element. The sample is a div with id “sample” and class “card”, inside a teal body. Its viewport is the preview frame. External resources are disabled.</p>
+  <p><b>Copy link</b> encodes the current input in the URL fragment. Opening a local link requires the same files at the same path. Avoid sharing sensitive input.</p>
+</dialog>
+<div id="notice" role="status"></div>
+</body>
+</html>
