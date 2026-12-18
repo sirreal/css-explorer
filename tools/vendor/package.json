@@ -1,0 +1,12 @@
+{
+	"private": true,
+	"description": "Builds site/vendor/syntax.js from CSSTools. Not part of the deploy.",
+	"scripts": {
+		"build": "esbuild entry.js --bundle --global-name=CSSTools --target=es2020 --minify --outfile=../../site/vendor/syntax.js"
+	},
+	"devDependencies": {
+		"@csstools/css-parser-algorithms": "3.0.5",
+		"@csstools/css-tokenizer": "3.0.4",
+		"esbuild": "0.27.2"
+	}
+}
