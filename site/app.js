@@ -45,7 +45,9 @@ function tell(text) {
   timer = setTimeout(() => $('notice').textContent = '', 2600);
 }
 function category(type) {
-  if (['ident', 'at-keyword'].includes(type)) return 'ident';
+  if (type === 'at-keyword') return 'directive';
+  if (type === 'comment') return 'comment';
+  if (type === 'ident') return 'ident';
   if (['hash','string','url'].includes(type)) return 'value';
   if (['number','dimension','percentage'].includes(type)) return 'num';
   if (type === 'function') return 'func';
@@ -111,7 +113,7 @@ function link(tr, range) {
     source.focus({preventScroll:true});
     source.setSelectionRange(range.start,range.end);
     const lines = source.value.slice(0,range.start).split('\n');
-    source.scrollTop = Math.max(0,(lines.length-4)*25);
+    source.scrollTop = Math.max(0,(lines.length-4)*parseFloat(getComputedStyle(source).lineHeight));
     source.scrollLeft = Math.max(0,(lines.at(-1).length-12) * parseFloat(getComputedStyle(source).fontSize)*.602);
     synchronize();
     highlight(range);
@@ -358,6 +360,12 @@ $('use').onclick = () => {
 function edit() { $('example').value = ''; update(); }
 source.oninput = $('property').oninput = $('mode').onchange = edit;
 source.onscroll = synchronize;
+// Scrollbars can reduce the textarea's visible area.
+new ResizeObserver(() => {
+  $('paint').style.width = source.clientWidth + 'px';
+  $('paint').style.height = $('numbers').style.height = source.clientHeight + 'px';
+  synchronize();
+}).observe(source);
 source.onselect = source.onkeyup = source.onclick = source.onfocus = caret;
 $('tokens').onclick = () => {componentView = false; syntaxView();};
 $('components').onclick = () => {componentView = true; syntaxView();};
@@ -372,6 +380,11 @@ $('pause').onclick = () => {
 };
 examples.forEach(([name],i) => $('example').add(new Option(name,i)));
 $('example').onchange = () => loadExample($('example').value);
+// The fragment stores the shared CSS and its parsing context.
+document.querySelector('.skip').onclick = event => {
+  event.preventDefault();
+  $('main').focus();
+};
 window.onhashchange = restore;
 frame.onload = () => {
   if (!frame.contentDocument?.querySelector('#sample')) return;

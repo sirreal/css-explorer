@@ -84,6 +84,11 @@ for (const engine of ['chromium','firefox','webkit']) {
     await page.reload();
     await page.waitForSelector('#syntax tbody tr');
     assert.equal(await page.inputValue('#source'),'red');
+    const shared = page.url();
+    await page.locator('.skip').press('Enter');
+    assert.equal(await page.evaluate(() => document.activeElement.id),'main');
+    assert.equal(page.url(),shared);
+    assert.equal(await page.inputValue('#source'),'red');
     await mode('sheet');
     await css('@import "https://example.org/a"; body{background:url(https://example.org/b)} /* </style><script>throw 1</script> */');
     await page.waitForTimeout(120);
