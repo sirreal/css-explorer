@@ -31,32 +31,29 @@ h2 label {font-size:inherit}
   grid-template-rows:minmax(0,1fr);
   height:15rem;
   padding:0;
-  margin-bottom:1.25rem;
+  margin-bottom:.5rem;
 }
-#editor:focus-within {outline:3px solid black;outline-offset:1px}
+#editor:focus-within {outline:2px solid var(--link);outline-offset:2px}
 #numbers,#paint,#source {
   grid-area:1/2;
   font:inherit;
   font-variant-ligatures:none;
   tab-size:2;
-  padding:var(--code-padding);
+  padding:.5rem;
   overflow:hidden;
   white-space:pre;
 }
-#numbers {grid-column:1;text-align:right;color:#eee;border-right:1px solid white}
+#numbers {grid-column:1;text-align:right;color:#555;background:#f4f4f4;border-right:1px solid #ccc}
 #paint {max-width:100%;pointer-events:none}
 #source {
   width:100%;height:100%;resize:none;overflow:auto;
-  background:transparent;color:transparent;caret-color:white;border:0;outline:none;
+  background:transparent;color:transparent;caret-color:black;border:0;outline:none;
 }
-#source::selection {color:black;background:white}
-#paint .ident,#paint .func {color:white}
-#paint .value,#paint .num {color:#55ffff}
-#paint .directive {color:#55ff55}
-#paint .comment {color:#eee}
-#paint .on {background:black;color:#ffff99;outline:1px solid #ffff99}
-#paint .warning {background:#aa0000;color:white;text-decoration:underline wavy}
-#paint .warning.on {outline:1px solid white}
+#source::selection {color:black;background:#c8dcff}
+#paint .comment {color:#555}
+#paint .on {background:#ffff99;color:black;outline:1px solid #886000}
+#paint .warning {background:#fde4e4;color:#880000;text-decoration:underline wavy}
+#paint .warning.on {outline-color:#880000}
 #info {font:1rem/1.4 var(--code-font);overflow-wrap:anywhere;height:2.8em;overflow:auto}
 
 .scroll {max-height:max(21rem,46vh);overflow:auto;position:relative}
@@ -71,9 +68,9 @@ tr[tabindex]:hover,tr.active {background:#ffff99}
 #syntax th:first-child {width:16%}
 #syntax th:nth-child(2) {width:26%}
 #syntax td:first-child,#syntax td:last-child,td.muted,td.comment {color:#333}
-#results td:first-child,td.ident {color:#0000aa}
-td.value,td.num {color:#500080}
-td.func,td.directive {color:#005500}
+#paint .ident,#results td:first-child,td.ident {color:var(--link)}
+#paint .value,#paint .num,td.value,td.num {color:#500080}
+#paint .func,#paint .directive,td.func,td.directive {color:#005500}
 .warning,#errors {color:#880000}
 #errors:not(:empty) {overflow-wrap:anywhere;padding:.5rem;background:white}
 .swatch {display:inline-block;width:.8em;height:.8em;vertical-align:-1px;border:1px solid black;margin-right:.375rem}
