@@ -1,0 +1,12 @@
+{
+	"$schema": "https://spacefast.com/schemas/sf.json",
+	// Publish only the site. No build or install: site/vendor/syntax.js is
+	// committed, and the bundler in tools/vendor/ is run by hand.
+	"build": {
+		"outputDirectory": "site"
+	},
+	"meta": {
+		"title": "CSS Explorer",
+		"description": "Type CSS and compare the tokens and component values from the CSS Syntax spec with how the current browser parses, serializes and resolves it. Pin a result to compare two inputs."
+	}
+}

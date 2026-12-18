@@ -28,15 +28,32 @@ Click **Pin results**, then edit the source, switch contexts or load another exa
 
 [site/inspect.js](site/inspect.js) separates syntax inspection from native CSSOM operations. The latter accept a document with a style element named by the ID rules and an element with the ID sample. The UI lives in [site/app.js](site/app.js).
 
-Run the syntax tests with Node.js 22 or later. The optional browser suite requires Playwright and its three matching browser binaries.
+## Layout
+
+- `site/` holds the published files. `sf.jsonc` tells Spacefast to publish only this folder, with no build or install step.
+- `tests/` holds the syntax tests and the browser suite.
+- `tools/vendor/` builds the committed CSSTools bundle. It is not part of the deploy.
+
+## Tests
+
+Run `node --test` from the repository root with Node.js 22 or later. It runs the syntax tests, which use only built-in modules. GitHub Actions runs them on every push to `main` and every pull request.
+
+The browser suite drives Chromium, Firefox and WebKit through Playwright:
 
 ```sh
-node --test tests/syntax.test.cjs
+cd tests
+npm ci
+npx playwright install
+cd ..
 node --test tests/browser.cjs
 ```
 
-The committed [bundle](site/vendor/syntax.js) includes @csstools/css-tokenizer 3.0.4 and @csstools/css-parser-algorithms 3.0.5 under the [MIT license](site/vendor/LICENSE.md). To rebuild with those packages and esbuild installed locally, run
+## Vendored parser
+
+The committed [bundle](site/vendor/syntax.js) includes @csstools/css-tokenizer 3.0.4 and @csstools/css-parser-algorithms 3.0.5 under the [MIT license](site/vendor/LICENSE.md). To rebuild it:
 
 ```sh
-esbuild vendor-entry.js --bundle --global-name=CSSTools --target=es2020 --minify --outfile=site/vendor/syntax.js
+cd tools/vendor && npm ci && npm run build
 ```
+
+Review the diff of `site/vendor/` before committing. To change versions, update `tools/vendor/package.json` and the versions named here.

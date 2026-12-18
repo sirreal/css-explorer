@@ -1,0 +1,7 @@
+{
+	"private": true,
+	"description": "Browser tests. Not part of the deploy or of `node --test`.",
+	"devDependencies": {
+		"playwright": "1.66.1"
+	}
+}
