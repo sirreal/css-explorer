@@ -81,7 +81,8 @@ tr[tabindex]:hover,tr.active {background:#ffff99}
 #changes {max-height:14rem}
 #changes th:first-child {width:24%}
 #changes .different td:last-child {background:#ffff99;border-left:2px solid black}
-footer {justify-content:space-between;padding:1rem 0}
+footer {justify-content:space-between;padding-top:1rem}
+footer .project-links {flex-basis:100%}
 #notice:not(:empty) {position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);color:white;background:black;padding:.5rem 1rem;z-index:3}
 dialog {width:min(94%,65ch);font-size:1.125rem;max-height:90dvh;overflow:auto}
 .scroll p {margin:1rem}
