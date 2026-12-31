@@ -11,18 +11,17 @@ h2 label {font-size:inherit}
 .grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 1.5rem}
 .bar {margin-bottom:.5rem}
 #position,#use,.switch,#pause,#close {margin-left:auto}
-.badge,code,.note,.sub,footer,#status {font-size:1rem}
+.badge,code,.note,.sub,#status {font-size:1rem}
 .switch button[aria-pressed=true] {background:white;border-style:inset;font-weight:bold}
 .sub {justify-content:space-between;margin-bottom:.5rem}
 .sub input {margin:0;vertical-align:-1px}
 
 #native,#preview,.scroll {background:white;border:1px solid #888}
 #native {height:7.5rem;overflow:auto;padding:.5rem;overflow-wrap:anywhere}
-#output {white-space:pre-wrap;font:1rem/1.4 var(--code-font)}
+#output {white-space:pre-wrap;font:var(--code-size)/1.4 var(--code-font)}
 #output.empty {font-family:inherit}
 .linked:hover {background:#ffff99;cursor:help}
 .preview {margin-top:.5rem}
-.preview h3 {font-size:1.25rem}
 #preview {display:block;width:100%;height:7.5rem}
 
 #editor {
@@ -84,7 +83,7 @@ tr[tabindex]:hover,tr.active {background:#ffff99}
 footer {justify-content:space-between;padding-top:1rem}
 footer .project-links {flex-basis:100%}
 #notice:not(:empty) {position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);color:white;background:black;padding:.5rem 1rem;z-index:3}
-dialog {width:min(94%,65ch);font-size:1.125rem;max-height:90dvh;overflow:auto}
+dialog {width:min(94%,65ch);max-height:90dvh;overflow:auto}
 .scroll p {margin:1rem}
 
 @media(max-width:64rem) {
